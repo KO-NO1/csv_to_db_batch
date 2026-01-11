@@ -1,0 +1,456 @@
+2026-01-03 12:29:08,769 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 10604 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:29:08,769 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:29:08,995 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:29:09,003 INFO Finished Spring Data repository scanning in 5 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:29:09,145 INFO HikariPool-1 - Starting... 
+2026-01-03 12:29:09,313 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@80b122b 
+2026-01-03 12:29:09,313 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:29:09,803 INFO Started CsvToDbBatchApplication in 1.213 seconds (process running for 1.594) 
+2026-01-03 12:29:09,804 INFO Running default command line with: [] 
+2026-01-03 12:29:09,853 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=1, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:29:09,873 INFO Executing step: [chunkyStep] 
+2026-01-03 12:29:09,882 ERROR Encountered an error executing step chunkyStep in job chunkJob 
+org.springframework.batch.item.ItemStreamException: Failed to initialize the reader
+	at org.springframework.batch.item.support.AbstractItemCountingItemStreamItemReader.open(AbstractItemCountingItemStreamItemReader.java:155)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.doProceed(DelegatingIntroductionInterceptor.java:137)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.invoke(DelegatingIntroductionInterceptor.java:124)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at org.springframework.batch.item.file.FlatFileItemReader$$SpringCGLIB$$0.open(<generated>)
+	at org.springframework.batch.item.support.CompositeItemStream.open(CompositeItemStream.java:138)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.open(TaskletStep.java:287)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:227)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:48)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:146)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:210)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:194)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:169)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:164)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.udemy.ex.CsvToDbBatchApplication.main(CsvToDbBatchApplication.java:10)
+Caused by: java.lang.IllegalStateException: Input resource must exist (reader is in 'strict' mode): class path resource [csv.path]
+	at org.springframework.batch.item.file.FlatFileItemReader.doOpen(FlatFileItemReader.java:266)
+	at org.springframework.batch.item.support.AbstractItemCountingItemStreamItemReader.open(AbstractItemCountingItemStreamItemReader.java:152)
+	... 45 common frames omitted
+2026-01-03 12:29:09,883 INFO Step: [chunkyStep] executed in 9ms 
+2026-01-03 12:29:09,901 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=1, type=class java.lang.Long, identifying=true}'}] and the following status: [FAILED] in 37ms 
+2026-01-03 12:29:09,903 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:29:09,907 INFO HikariPool-1 - Shutdown completed. 
+2026-01-03 12:30:16,741 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 14200 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:30:16,741 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:30:16,947 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:30:16,955 INFO Finished Spring Data repository scanning in 5 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:30:17,091 INFO HikariPool-1 - Starting... 
+2026-01-03 12:30:17,253 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@f9cab00 
+2026-01-03 12:30:17,254 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:30:17,726 INFO Started CsvToDbBatchApplication in 1.145 seconds (process running for 1.472) 
+2026-01-03 12:30:17,727 INFO Running default command line with: [] 
+2026-01-03 12:30:17,776 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=2, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:30:17,793 INFO Executing step: [chunkyStep] 
+2026-01-03 12:30:17,803 ERROR Encountered an error executing step chunkyStep in job chunkJob 
+org.springframework.batch.item.ItemStreamException: Failed to initialize the reader
+	at org.springframework.batch.item.support.AbstractItemCountingItemStreamItemReader.open(AbstractItemCountingItemStreamItemReader.java:155)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.doProceed(DelegatingIntroductionInterceptor.java:137)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.invoke(DelegatingIntroductionInterceptor.java:124)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at org.springframework.batch.item.file.FlatFileItemReader$$SpringCGLIB$$0.open(<generated>)
+	at org.springframework.batch.item.support.CompositeItemStream.open(CompositeItemStream.java:138)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.open(TaskletStep.java:287)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:227)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:48)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:146)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:210)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:194)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:169)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:164)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.udemy.ex.CsvToDbBatchApplication.main(CsvToDbBatchApplication.java:10)
+Caused by: java.lang.IllegalStateException: Input resource must exist (reader is in 'strict' mode): class path resource [csv.path]
+	at org.springframework.batch.item.file.FlatFileItemReader.doOpen(FlatFileItemReader.java:266)
+	at org.springframework.batch.item.support.AbstractItemCountingItemStreamItemReader.open(AbstractItemCountingItemStreamItemReader.java:152)
+	... 45 common frames omitted
+2026-01-03 12:30:17,804 INFO Step: [chunkyStep] executed in 10ms 
+2026-01-03 12:30:17,820 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=2, type=class java.lang.Long, identifying=true}'}] and the following status: [FAILED] in 35ms 
+2026-01-03 12:30:17,822 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:30:17,825 INFO HikariPool-1 - Shutdown completed. 
+2026-01-03 12:34:30,940 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 11036 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:34:30,940 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:34:31,155 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:34:31,162 INFO Finished Spring Data repository scanning in 5 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:34:31,292 INFO HikariPool-1 - Starting... 
+2026-01-03 12:34:31,457 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@550e9be6 
+2026-01-03 12:34:31,457 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:34:31,929 INFO Started CsvToDbBatchApplication in 1.145 seconds (process running for 1.477) 
+2026-01-03 12:34:31,931 INFO Running default command line with: [] 
+2026-01-03 12:34:31,978 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=3, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:34:31,997 INFO Executing step: [chunkyStep] 
+2026-01-03 12:34:32,020 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-03 12:34:32,031 ERROR Encountered an error executing step chunkyStep in job chunkJob 
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO EMPLOYEE (EMP_NUMBER, EMP_NAME, JOB_TITLE, MGR_NUMBER, HIRE_DATE) VALUES (?, ?, ?, ?, ?)]
+	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:134)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:116)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:701)
+	at org.springframework.jdbc.core.JdbcTemplate.batchUpdate(JdbcTemplate.java:1049)
+	at org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.batchUpdate(NamedParameterJdbcTemplate.java:377)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter.write(JdbcBatchItemWriter.java:182)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.doProceed(DelegatingIntroductionInterceptor.java:137)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.invoke(DelegatingIntroductionInterceptor.java:124)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter$$SpringCGLIB$$0.write(<generated>)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.write(SimpleChunkProcessor.java:297)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227)
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250)
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82)
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369)
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206)
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:48)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:146)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:210)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:194)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:169)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:164)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.udemy.ex.CsvToDbBatchApplication.main(CsvToDbBatchApplication.java:10)
+Caused by: java.sql.BatchUpdateException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createBatchUpdateException(SQLError.java:214)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:883)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchInternal(ClientPreparedStatement.java:465)
+	at com.mysql.cj.jdbc.StatementImpl.executeBatch(StatementImpl.java:858)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeBatch(ProxyStatement.java:128)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeBatch(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$getPreparedStatementCallback$7(JdbcTemplate.java:1617)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 61 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1166)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:862)
+	... 67 common frames omitted
+2026-01-03 12:34:32,032 INFO Step: [chunkyStep] executed in 33ms 
+2026-01-03 12:34:32,048 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=3, type=class java.lang.Long, identifying=true}'}] and the following status: [FAILED] in 59ms 
+2026-01-03 12:34:32,050 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:34:32,054 INFO HikariPool-1 - Shutdown completed. 
+2026-01-03 12:38:04,234 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 7892 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:38:04,234 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:38:04,459 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:38:04,468 INFO Finished Spring Data repository scanning in 6 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:38:04,617 INFO HikariPool-1 - Starting... 
+2026-01-03 12:38:04,801 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1c8f6c66 
+2026-01-03 12:38:04,802 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:38:05,307 INFO Started CsvToDbBatchApplication in 1.258 seconds (process running for 1.755) 
+2026-01-03 12:38:05,308 INFO Running default command line with: [] 
+2026-01-03 12:38:05,359 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=4, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:38:05,380 INFO Executing step: [chunkyStep] 
+2026-01-03 12:38:05,403 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-03 12:38:05,416 ERROR Encountered an error executing step chunkyStep in job chunkJob 
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO EMPLOYEE (EMP_NUMBER, EMP_NAME, JOB_TITLE, MGR_NUMBER, HIRE_DATE) VALUES (?, ?, ?, ?, ?)]
+	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:134)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:116)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:701)
+	at org.springframework.jdbc.core.JdbcTemplate.batchUpdate(JdbcTemplate.java:1049)
+	at org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.batchUpdate(NamedParameterJdbcTemplate.java:377)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter.write(JdbcBatchItemWriter.java:182)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.doProceed(DelegatingIntroductionInterceptor.java:137)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.invoke(DelegatingIntroductionInterceptor.java:124)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter$$SpringCGLIB$$0.write(<generated>)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.write(SimpleChunkProcessor.java:297)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227)
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250)
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82)
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369)
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206)
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:48)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:146)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:210)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:194)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:169)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:164)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.udemy.ex.CsvToDbBatchApplication.main(CsvToDbBatchApplication.java:10)
+Caused by: java.sql.BatchUpdateException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createBatchUpdateException(SQLError.java:214)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:883)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchInternal(ClientPreparedStatement.java:465)
+	at com.mysql.cj.jdbc.StatementImpl.executeBatch(StatementImpl.java:858)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeBatch(ProxyStatement.java:128)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeBatch(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$getPreparedStatementCallback$7(JdbcTemplate.java:1617)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 61 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1166)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:862)
+	... 67 common frames omitted
+2026-01-03 12:38:05,417 INFO Step: [chunkyStep] executed in 36ms 
+2026-01-03 12:38:05,431 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=4, type=class java.lang.Long, identifying=true}'}] and the following status: [FAILED] in 61ms 
+2026-01-03 12:38:05,434 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:38:05,438 INFO HikariPool-1 - Shutdown completed. 
+2026-01-03 12:38:20,151 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 20540 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:38:20,151 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:38:20,401 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:38:20,411 INFO Finished Spring Data repository scanning in 6 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:38:20,572 INFO HikariPool-1 - Starting... 
+2026-01-03 12:38:20,764 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5d7911d5 
+2026-01-03 12:38:20,765 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:38:52,707 INFO Started CsvToDbBatchApplication in 32.748 seconds (process running for 33.225) 
+2026-01-03 12:38:52,709 INFO Running default command line with: [] 
+2026-01-03 12:38:52,763 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=5, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:38:52,783 INFO Executing step: [chunkyStep] 
+2026-01-03 12:38:54,607 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-03 12:38:54,875 ERROR Encountered an error executing step chunkyStep in job chunkJob 
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO EMPLOYEE (EMP_NUMBER, EMP_NAME, JOB_TITLE, MGR_NUMBER, HIRE_DATE) VALUES (?, ?, ?, ?, ?)]
+	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:134)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:116)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:701)
+	at org.springframework.jdbc.core.JdbcTemplate.batchUpdate(JdbcTemplate.java:1049)
+	at org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.batchUpdate(NamedParameterJdbcTemplate.java:377)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter.write(JdbcBatchItemWriter.java:182)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.doProceed(DelegatingIntroductionInterceptor.java:137)
+	at org.springframework.aop.support.DelegatingIntroductionInterceptor.invoke(DelegatingIntroductionInterceptor.java:124)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at org.springframework.batch.item.database.JdbcBatchItemWriter$$SpringCGLIB$$0.write(<generated>)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.write(SimpleChunkProcessor.java:297)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227)
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250)
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82)
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369)
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206)
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:48)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:146)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:210)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:194)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:169)
+	at org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:164)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.udemy.ex.CsvToDbBatchApplication.main(CsvToDbBatchApplication.java:10)
+Caused by: java.sql.BatchUpdateException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createBatchUpdateException(SQLError.java:214)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:883)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchInternal(ClientPreparedStatement.java:465)
+	at com.mysql.cj.jdbc.StatementImpl.executeBatch(StatementImpl.java:858)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeBatch(ProxyStatement.java:128)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeBatch(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$getPreparedStatementCallback$7(JdbcTemplate.java:1617)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 61 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'EMP_NUMBER' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1166)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:862)
+	... 67 common frames omitted
+2026-01-03 12:38:54,876 INFO Step: [chunkyStep] executed in 2s93ms 
+2026-01-03 12:38:54,896 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=5, type=class java.lang.Long, identifying=true}'}] and the following status: [FAILED] in 2s121ms 
+2026-01-03 12:38:54,899 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:38:54,902 INFO HikariPool-1 - Shutdown completed. 
+2026-01-03 12:45:10,350 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 16668 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-03 12:45:10,351 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-03 12:45:10,606 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-03 12:45:10,616 INFO Finished Spring Data repository scanning in 6 ms. Found 0 JDBC repository interfaces. 
+2026-01-03 12:45:10,772 INFO HikariPool-1 - Starting... 
+2026-01-03 12:45:10,959 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5232e3f1 
+2026-01-03 12:45:10,960 INFO HikariPool-1 - Start completed. 
+2026-01-03 12:45:20,704 INFO Started CsvToDbBatchApplication in 10.538 seconds (process running for 11.012) 
+2026-01-03 12:45:20,706 INFO Running default command line with: [] 
+2026-01-03 12:45:20,756 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=6, type=class java.lang.Long, identifying=true}'}] 
+2026-01-03 12:45:20,776 INFO Executing step: [chunkyStep] 
+2026-01-03 12:45:20,800 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-03 12:45:20,813 INFO Processing ..Employee(empNumber=5001, empName=佐藤　二郎, jobTitle=salesman, mgrNumber=5000, hireDate=Thu May 02 00:00:00 JST 2002) 
+2026-01-03 12:45:20,818 INFO Processing ..Employee(empNumber=5002, empName=田中　三郎, jobTitle=associate, mgrNumber=5001, hireDate=Mon Sep 20 00:00:00 JST 2010) 
+2026-01-03 12:45:20,822 INFO Processing ..Employee(empNumber=5003, empName=鈴木　一郎, jobTitle=srmgr, mgrNumber=null, hireDate=Wed Jan 01 00:00:00 JST 2020) 
+2026-01-03 12:45:20,831 INFO Step: [chunkyStep] executed in 55ms 
+2026-01-03 12:45:20,843 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=6, type=class java.lang.Long, identifying=true}'}] and the following status: [COMPLETED] in 77ms 
+2026-01-03 12:45:20,846 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-03 12:45:20,850 INFO HikariPool-1 - Shutdown completed. 

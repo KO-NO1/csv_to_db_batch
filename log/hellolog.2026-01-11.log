@@ -1,0 +1,38 @@
+2026-01-11 17:29:58,601 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 28248 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-11 17:29:58,602 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-11 17:29:58,834 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-11 17:29:58,842 INFO Finished Spring Data repository scanning in 5 ms. Found 0 JDBC repository interfaces. 
+2026-01-11 17:29:58,969 INFO HikariPool-1 - Starting... 
+2026-01-11 17:29:59,124 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@16736040 
+2026-01-11 17:29:59,125 INFO HikariPool-1 - Start completed. 
+2026-01-11 17:29:59,596 INFO Started CsvToDbBatchApplication in 1.158 seconds (process running for 1.496) 
+2026-01-11 17:29:59,597 INFO Running default command line with: [] 
+2026-01-11 17:29:59,648 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=10, type=class java.lang.Long, identifying=true}'}] 
+2026-01-11 17:29:59,668 INFO Executing step: [chunkyStep] 
+2026-01-11 17:29:59,695 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-11 17:29:59,715 INFO Processing ..Employee(empNumber=5001, empName=佐藤　二郎, jobTitle=salesman, mgrNumber=5000, hireDate=Thu May 02 00:00:00 JST 2002) 
+2026-01-11 17:29:59,720 INFO Processing ..Employee(empNumber=5002, empName=田中　三郎, jobTitle=associate, mgrNumber=5001, hireDate=Mon Sep 20 00:00:00 JST 2010) 
+2026-01-11 17:29:59,725 INFO Processing ..Employee(empNumber=5003, empName=鈴木　一郎, jobTitle=srmgr, mgrNumber=null, hireDate=Wed Jan 01 00:00:00 JST 2020) 
+2026-01-11 17:29:59,735 INFO Step: [chunkyStep] executed in 67ms 
+2026-01-11 17:29:59,747 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=10, type=class java.lang.Long, identifying=true}'}] and the following status: [COMPLETED] in 90ms 
+2026-01-11 17:29:59,749 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-11 17:29:59,752 INFO HikariPool-1 - Shutdown completed. 
+2026-01-11 17:30:07,694 INFO Starting CsvToDbBatchApplication using Java 21.0.4 with PID 23532 (C:\pleiades\2024-09\workspace\csv_to_db_batch\target\classes started by a3142 in C:\pleiades\2024-09\workspace\csv_to_db_batch) 
+2026-01-11 17:30:07,694 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-01-11 17:30:07,894 INFO Bootstrapping Spring Data JDBC repositories in DEFAULT mode. 
+2026-01-11 17:30:07,902 INFO Finished Spring Data repository scanning in 5 ms. Found 0 JDBC repository interfaces. 
+2026-01-11 17:30:08,035 INFO HikariPool-1 - Starting... 
+2026-01-11 17:30:08,189 INFO HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ead6ba4 
+2026-01-11 17:30:08,190 INFO HikariPool-1 - Start completed. 
+2026-01-11 17:30:08,662 INFO Started CsvToDbBatchApplication in 1.123 seconds (process running for 1.445) 
+2026-01-11 17:30:08,664 INFO Running default command line with: [] 
+2026-01-11 17:30:08,712 INFO Job: [SimpleJob: [name=chunkJob]] launched with the following parameters: [{'run.id':'{value=11, type=class java.lang.Long, identifying=true}'}] 
+2026-01-11 17:30:08,731 INFO Executing step: [chunkyStep] 
+2026-01-11 17:30:08,753 INFO Processing ..Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-01-11 17:30:08,765 INFO Processing ..Employee(empNumber=5001, empName=佐藤　二郎, jobTitle=salesman, mgrNumber=5000, hireDate=Thu May 02 00:00:00 JST 2002) 
+2026-01-11 17:30:08,770 INFO Processing ..Employee(empNumber=5002, empName=田中　三郎, jobTitle=associate, mgrNumber=5001, hireDate=Mon Sep 20 00:00:00 JST 2010) 
+2026-01-11 17:30:08,775 INFO Processing ..Employee(empNumber=5003, empName=鈴木　一郎, jobTitle=srmgr, mgrNumber=null, hireDate=Wed Jan 01 00:00:00 JST 2020) 
+2026-01-11 17:30:08,785 INFO Step: [chunkyStep] executed in 54ms 
+2026-01-11 17:30:08,798 INFO Job: [SimpleJob: [name=chunkJob]] completed with the following parameters: [{'run.id':'{value=11, type=class java.lang.Long, identifying=true}'}] and the following status: [COMPLETED] in 75ms 
+2026-01-11 17:30:08,800 INFO HikariPool-1 - Shutdown initiated... 
+2026-01-11 17:30:08,804 INFO HikariPool-1 - Shutdown completed. 
